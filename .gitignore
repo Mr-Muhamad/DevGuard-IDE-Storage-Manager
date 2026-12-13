@@ -1,0 +1,9 @@
+# Machine-local user preferences & custom paths
+config/settings.json
+config/custom-targets.json
+
+# Logs and temporary artifacts
+*.log
+*.tmp
+*.bak
+__pycache__/

@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "defaultTargetRoot": "auto",
+  "monitoredTargets": [
+    {
+      "id": "zcode_rollout",
+      "name": "ZCode Agent Rollouts (Sessions)",
+      "category": "Agent History",
+      "path": "%USERPROFILE%\\.zcode\\cli\\rollout",
+      "cleanMode": "older_than_days",
+      "defaultDays": 14,
+      "canMove": false,
+      "notes": "Old AI agent session recordings. Safe to prune entries older than N days."
+    },
+    {
+      "id": "zcode_root",
+      "name": "ZCode Full Folder (.zcode)",
+      "category": "AI Agent",
+      "path": "%USERPROFILE%\\.zcode",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": ".zcode",
+      "blockingProcesses": ["ZCode", "zcode-cli"],
+      "notes": "Full ZCode CLI, db, preinstalled tools, and rollouts. Close ZCode before moving."
+    },
+    {
+      "id": "zcode_log",
+      "name": "ZCode CLI Logs",
+      "category": "Safe Cache",
+      "path": "%USERPROFILE%\\.zcode\\cli\\log",
+      "cleanMode": "all_unlocked",
+      "canMove": false,
+      "notes": "Diagnostic log files from ZCode CLI."
+    },
+    {
+      "id": "win_temp",
+      "name": "Windows User Temp",
+      "category": "Safe Cache",
+      "path": "%LOCALAPPDATA%\\Temp",
+      "cleanMode": "all_unlocked",
+      "canMove": false,
+      "notes": "Temporary .db/.bak/.tmp files left by IDEs and tools. Locked files are skipped."
+    },
+    {
+      "id": "gradle_home",
+      "name": "Gradle Cache & Wrapper (.gradle)",
+      "category": "Build Cache",
+      "path": "%USERPROFILE%\\.gradle",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": ".gradle",
+      "envVar": "GRADLE_USER_HOME",
+      "blockingProcesses": ["java", "javaw", "gradle", "studio64"],
+      "notes": "Android/Flutter build cache. Can be redirected via GRADLE_USER_HOME or moved."
+    },
+    {
+      "id": "android_sdk",
+      "name": "Android SDK",
+      "category": "SDK",
+      "path": "%LOCALAPPDATA%\\Android\\Sdk",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": "AndroidSdk",
+      "envVar": "ANDROID_HOME",
+      "blockingProcesses": ["adb", "studio64", "emulator", "qemu-system-x86_64"],
+      "notes": "Android platform tools and SDKs. Close Android Studio/emulator before moving."
+    },
+    {
+      "id": "flutter_sdk",
+      "name": "Flutter SDK",
+      "category": "SDK",
+      "path": "C:\\flutter",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": "flutter",
+      "blockingProcesses": ["dart", "flutter"],
+      "notes": "Flutter SDK folder on C:. Update PATH or keep Junction."
+    },
+    {
+      "id": "pub_cache",
+      "name": "Dart / Flutter Pub Cache",
+      "category": "Package Cache",
+      "path": "%LOCALAPPDATA%\\Pub\\Cache",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": "PubCache",
+      "envVar": "PUB_CACHE",
+      "blockingProcesses": ["dart", "flutter"],
+      "notes": "Downloaded Dart/Flutter packages."
+    },
+    {
+      "id": "npm_cache",
+      "name": "npm Package Cache",
+      "category": "Package Cache",
+      "path": "%LOCALAPPDATA%\\npm-cache",
+      "cleanMode": "cli_npm",
+      "canMove": true,
+      "moveFolderName": "npm-cache",
+      "envVar": "npm_config_cache",
+      "blockingProcesses": [],
+      "notes": "Node.js npm cache. Safe to clean or redirect via npm_config_cache."
+    },
+    {
+      "id": "uv_cache",
+      "name": "uv Python Cache",
+      "category": "Package Cache",
+      "path": "%LOCALAPPDATA%\\uv\\cache",
+      "cleanMode": "cli_uv",
+      "canMove": true,
+      "moveFolderName": "uv-cache",
+      "envVar": "UV_CACHE_DIR",
+      "blockingProcesses": ["uv"],
+      "notes": "Python uv package cache. Safe to clean or redirect via UV_CACHE_DIR."
+    },
+    {
+      "id": "pip_cache",
+      "name": "pip Python Cache",
+      "category": "Package Cache",
+      "path": "%LOCALAPPDATA%\\pip",
+      "cleanMode": "cli_pip",
+      "canMove": true,
+      "moveFolderName": "pip-cache",
+      "envVar": "PIP_CACHE_DIR",
+      "blockingProcesses": ["pip", "python"],
+      "notes": "Python pip download cache."
+    },
+    {
+      "id": "vscode_ext",
+      "name": "VS Code Extensions (.vscode\\extensions)",
+      "category": "IDE",
+      "path": "%USERPROFILE%\\.vscode\\extensions",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": "vscode-extensions",
+      "blockingProcesses": ["Code"],
+      "notes": "Installed VS Code extensions. Close VS Code before moving."
+    },
+    {
+      "id": "vscode_vsix",
+      "name": "VS Code Cached VSIXs",
+      "category": "Safe Cache",
+      "path": "%APPDATA%\\Code\\CachedExtensionVSIXs",
+      "cleanMode": "all_unlocked",
+      "canMove": false,
+      "notes": "Old downloaded VSIX installers cached by VS Code."
+    },
+    {
+      "id": "vscode_cacheddata",
+      "name": "VS Code CachedData & Crashpad",
+      "category": "Safe Cache",
+      "path": "%APPDATA%\\Code\\CachedData",
+      "cleanMode": "all_unlocked",
+      "canMove": false,
+      "notes": "Regenerated bytecode cache for VS Code."
+    },
+    {
+      "id": "codex_root",
+      "name": "Codex Agent (.codex)",
+      "category": "AI Agent",
+      "path": "%USERPROFILE%\\.codex",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": ".codex",
+      "blockingProcesses": ["codex"],
+      "notes": "Codex CLI packages, plugins, and sessions."
+    },
+    {
+      "id": "codex_tmp",
+      "name": "Codex Temp & Cache",
+      "category": "Safe Cache",
+      "path": "%USERPROFILE%\\.codex\\.tmp",
+      "cleanMode": "all_unlocked",
+      "canMove": false,
+      "notes": "Temporary files inside .codex."
+    },
+    {
+      "id": "dot_cache",
+      "name": "User .cache (codex-runtimes, kilo, pre-commit)",
+      "category": "AI Agent",
+      "path": "%USERPROFILE%\\.cache",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": ".cache",
+      "blockingProcesses": [],
+      "notes": "Shared runtime caches for CLI agents and pre-commit."
+    },
+    {
+      "id": "deepai_code",
+      "name": "DeepAI Code (.deepai-code)",
+      "category": "AI Agent",
+      "path": "%USERPROFILE%\\.deepai-code",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": ".deepai-code",
+      "blockingProcesses": ["deepai-code-desktop"],
+      "notes": "DeepAI Code tools and userdata."
+    },
+    {
+      "id": "gemini_antigravity",
+      "name": "Gemini / Antigravity (.gemini)",
+      "category": "AI Agent",
+      "path": "%USERPROFILE%\\.gemini",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": ".gemini",
+      "blockingProcesses": ["Antigravity"],
+      "notes": "Antigravity conversations, brain artifacts, and plugins. Close Antigravity before moving."
+    },
+    {
+      "id": "playwright_cache",
+      "name": "Playwright Browsers",
+      "category": "Package Cache",
+      "path": "%LOCALAPPDATA%\\ms-playwright",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": "ms-playwright",
+      "envVar": "PLAYWRIGHT_BROWSERS_PATH",
+      "blockingProcesses": ["chrome", "chromium", "msedge"],
+      "notes": "Headless browser binaries used by AI agents and tests."
+    },
+    {
+      "id": "cursor_ext",
+      "name": "Cursor Extensions (if installed)",
+      "category": "IDE",
+      "path": "%USERPROFILE%\\.cursor\\extensions",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": "cursor-extensions",
+      "blockingProcesses": ["Cursor"],
+      "notes": "Cursor IDE extensions."
+    },
+    {
+      "id": "huggingface_cache",
+      "name": "HuggingFace Models Cache (if installed)",
+      "category": "AI Models",
+      "path": "%USERPROFILE%\\.cache\\huggingface",
+      "cleanMode": "none",
+      "canMove": true,
+      "moveFolderName": "huggingface",
+      "envVar": "HF_HOME",
+      "blockingProcesses": ["python"],
+      "notes": "Local HuggingFace model weights."
+    },
+    {
+      "id": "docker_wsl",
+      "name": "Docker Desktop Data (if installed)",
+      "category": "Containers",
+      "path": "%LOCALAPPDATA%\\Docker\\wsl",
+      "cleanMode": "none",
+      "canMove": false,
+      "notes": "Docker WSL2 virtual disk (move via Docker Desktop settings)."
+    }
+  ],
+  "envRedirects": [
+    { "name": "GRADLE_USER_HOME", "subpath": "Cache\\.gradle", "description": "Gradle cache & wrappers" },
+    { "name": "PUB_CACHE", "subpath": "Cache\\PubCache", "description": "Dart / Flutter packages" },
+    { "name": "npm_config_cache", "subpath": "Cache\\npm-cache", "description": "Node.js npm cache" },
+    { "name": "UV_CACHE_DIR", "subpath": "Cache\\uv-cache", "description": "Python uv cache" },
+    { "name": "PIP_CACHE_DIR", "subpath": "Cache\\pip-cache", "description": "Python pip cache" },
+    { "name": "PLAYWRIGHT_BROWSERS_PATH", "subpath": "Cache\\ms-playwright", "description": "Playwright browsers" },
+    { "name": "HF_HOME", "subpath": "Cache\\huggingface", "description": "HuggingFace models cache" }
+  ]
+}
